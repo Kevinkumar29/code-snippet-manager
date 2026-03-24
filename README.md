@@ -51,4 +51,4 @@ Visit http://localhost:8000/docs for interactive API documentation.
 
 ## Deployment
 
-Deploy to Render with Supabase PostgreSQL.
+Deploy to Render with PostgreSQL(Render).

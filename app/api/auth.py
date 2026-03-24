@@ -17,7 +17,7 @@ from app.core.config import settings
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
 
-
+#Register route
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 def register(user_data: UserCreate, db: Session = Depends(get_db)):
     if db.query(User).filter(User.email == user_data.email).first():
@@ -44,7 +44,7 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
     
     return new_user
 
-
+#Login route
 @router.post("/login", response_model=Token)
 def login(
     form_data: OAuth2PasswordRequestForm = Depends(),
@@ -83,6 +83,7 @@ def login(
     }
 
 
+#refresh token route for previous revoked token
 @router.post("/refresh", response_model=Token)
 def refresh_access_token(
     refresh_request: RefreshTokenRequest,
@@ -122,6 +123,7 @@ def refresh_access_token(
     }
 
 
+#Logout route
 @router.post("/logout")
 def logout(
     refresh_request: RefreshTokenRequest,

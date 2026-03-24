@@ -9,7 +9,7 @@ from app.schemas.snippet import SnippetCreate, SnippetUpdate, SnippetResponse
 
 router = APIRouter(prefix="/snippets", tags=["Snippets"])
 
-
+#Snippet create route
 @router.post("/", response_model=SnippetResponse, status_code=status.HTTP_201_CREATED)
 def create_snippet(
     snippet_data: SnippetCreate,
@@ -53,6 +53,7 @@ def get_snippets(
     return snippets
 
 
+#publish public snippet route
 @router.get("/public", response_model=List[SnippetResponse])
 def get_public_snippets(
     skip: int = Query(0, ge=0),
@@ -69,6 +70,7 @@ def get_public_snippets(
     return snippets
 
 
+#get public snippets route
 @router.get("/{snippet_id}", response_model=SnippetResponse)
 def get_snippet(
     snippet_id: int,
@@ -92,6 +94,7 @@ def get_snippet(
     return snippet
 
 
+#update snippet 
 @router.put("/{snippet_id}", response_model=SnippetResponse)
 def update_snippet(
     snippet_id: int,
@@ -122,7 +125,7 @@ def update_snippet(
     
     return snippet
 
-
+#delete snippet route
 @router.delete("/{snippet_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_snippet(
     snippet_id: int,

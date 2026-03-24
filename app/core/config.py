@@ -1,7 +1,7 @@
 from pydantic_settings import BaseSettings
 from pydantic import Field
 
-
+#Environment varaibles extraction
 class Settings(BaseSettings):
     DATABASE_URL: str = Field(..., env="DATABASE_URL")
     SECRET_KEY: str = Field(..., env="SECRET_KEY")
@@ -15,5 +15,5 @@ class Settings(BaseSettings):
         env_file = ".env"
         case_sensitive = True
 
-
+#Settings class stp
 settings = Settings()

@@ -31,7 +31,3 @@ def root():
         "redoc": "/redoc"
     }
 
-
-@app.get("/health")
-def health_check():
-    return {"status": "healthy"}

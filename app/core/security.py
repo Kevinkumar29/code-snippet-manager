@@ -4,17 +4,18 @@ from jose import JWTError, jwt
 from passlib.context import CryptContext
 from app.core.config import settings
 
+#Using bcrypt context for intentional delay (safety)
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-
+#verifying and hashing password(cannot be decoded)
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     return pwd_context.verify(plain_password, hashed_password)
-
 
 def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 
 
+#create tokens
 def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
     to_encode = data.copy()
     
@@ -38,6 +39,7 @@ def create_refresh_token(data: dict) -> str:
     return encoded_jwt
 
 
+#decode tokens
 def decode_access_token(token: str) -> Optional[dict]:
     try:
         payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])

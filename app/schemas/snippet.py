@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field
 from typing import Optional
 from datetime import datetime
 
-
+#Base Model
 class SnippetBase(BaseModel):
     title: str = Field(..., min_length=1, max_length=200)
     description: Optional[str] = None
@@ -22,8 +22,9 @@ class SnippetUpdate(BaseModel):
     code: Optional[str] = Field(None, min_length=1)
     language: Optional[str] = Field(None, min_length=1)
     tags: Optional[str] = None
-    is_public: Optional[bool] = None
-
+   
+   
+#Response Schema
 
 class SnippetResponse(SnippetBase):
     id: int
