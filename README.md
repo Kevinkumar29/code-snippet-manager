@@ -51,4 +51,5 @@ Visit http://localhost:8000/docs for interactive API documentation.
 
 ## Deployment
 
-Deploy to Render with PostgreSQL(Render).
+Deploy to Render with PostgreSQL(Render) 
+Visit https://code-snippet-manager-opjn.onrender.com for live api testing.
